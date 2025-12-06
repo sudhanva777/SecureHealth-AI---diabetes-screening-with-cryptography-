@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecureHealth AI • Encrypted Diabetes Screening</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body class="intake-body">
+    <header class="nav-glass">
+      <div class="brand-mark">
+        <img src="/logo.jpg" alt="SecureHealth AI" />
+        <div>
+          <p class="eyebrow">SecureHealth AI</p>
+          <strong>Enterprise Diagnostics</strong>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="/frontend/dashboard.html">Dashboard</a>
+        <a href="/frontend/index.html" aria-current="page">Screening</a>
+        <a href="/frontend/reports.html">Reports</a>
+        <a href="/frontend/profile.html">Profile</a>
+        <a href="/frontend/login.html">Logout</a>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>Encrypted Diabetes Screening</h1>
+          <p>
+            A clinically aligned workflow for capturing vitals, encrypting at source, and triggering
+            AI-powered diabetes risk predictions.
+          </p>
+          <div class="cta-row">
+            <button class="btn btn-primary" id="start-screening">Begin Screening</button>
+            <button class="btn btn-outline" id="view-reports-hero">View Reports</button>
+          </div>
+        </div>
+        <div class="hero-insight glass-tile">
+          <p class="tile-label">Workflow Overview</p>
+          <ul>
+            <li>Structured intake with clinical fields</li>
+            <li>On-device encryption and secure QR sharing</li>
+            <li>Instant AI prediction with exportable reports</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="screening-section">
+        <section class="info-grid">
+          <article class="info-card glass-tile">
+            <h3>Medical-Grade Encryption</h3>
+            <p>Fernet + AES layers secure intake data with rotating keys.</p>
+          </article>
+          <article class="info-card glass-tile">
+            <h3>AI Diagnostics</h3>
+            <p>Logistic regression surfaces clear probability bands.</p>
+          </article>
+          <article class="info-card glass-tile">
+            <h3>Clinical Reporting</h3>
+            <p>Generate PDF dossiers ready for EMR attachments.</p>
+          </article>
+        </section>
+
+        <!-- Symptom-Based Quick Screening Section -->
+        <section class="symptom-screening glass-tile">
+          <div class="panel-header">
+            <h2>Symptom-Based Quick Screening</h2>
+            <p>Select symptoms to enhance screening accuracy. These YES/NO responses will be added into the prediction model.</p>
+          </div>
+          <div class="symptom-grid">
+            <div class="symptom-card" data-key="frequent_urination">
+              <span class="symptom-icon">🚽</span>
+              <span class="symptom-text">Frequent urination</span>
+              <button type="button" class="symptom-state-toggle">
+                <span class="state">NO</span>
+              </button>
+            </div>
+            <div class="symptom-card" data-key="excessive_thirst">
+              <span class="symptom-icon">💧</span>
+              <span class="symptom-text">Excessive thirst</span>
+              <button type="button" class="symptom-state-toggle">
+                <span class="state">NO</span>
+              </button>
+            </div>
+            <div class="symptom-card" data-key="excessive_hunger">
+              <span class="symptom-icon">🍽️</span>
+              <span class="symptom-text">Excessive hunger</span>
+              <button type="button" class="symptom-state-toggle">
+                <span class="state">NO</span>
+              </button>
+            </div>
+            <div class="symptom-card" data-key="fatigue">
+              <span class="symptom-icon">😴</span>
+              <span class="symptom-text">Fatigue</span>
+              <button type="button" class="symptom-state-toggle">
+                <span class="state">NO</span>
+              </button>
+            </div>
+            <div class="symptom-card" data-key="blurred_vision">
+              <span class="symptom-icon">👁️</span>
+              <span class="symptom-text">Blurred vision</span>
+              <button type="button" class="symptom-state-toggle">
+                <span class="state">NO</span>
+              </button>
+            </div>
+            <div class="symptom-card" data-key="overweight">
+              <span class="symptom-icon">⚖️</span>
+              <span class="symptom-text">Overweight</span>
+              <button type="button" class="symptom-state-toggle">
+                <span class="state">NO</span>
+              </button>
+            </div>
+            <div class="symptom-card" data-key="family_history">
+              <span class="symptom-icon">👨‍👩‍👧‍👦</span>
+              <span class="symptom-text">Family history of diabetes</span>
+              <button type="button" class="symptom-state-toggle">
+                <span class="state">NO</span>
+              </button>
+            </div>
+            <div class="symptom-card" data-key="high_blood_pressure">
+              <span class="symptom-icon">🩺</span>
+              <span class="symptom-text">High blood pressure</span>
+              <button type="button" class="symptom-state-toggle">
+                <span class="state">NO</span>
+              </button>
+            </div>
+            <div class="symptom-card" data-key="past_high_sugar_test">
+              <span class="symptom-icon">📊</span>
+              <span class="symptom-text">Past high sugar test</span>
+              <button type="button" class="symptom-state-toggle">
+                <span class="state">NO</span>
+              </button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary auto-estimate-btn" id="auto-estimate-btn">
+            Auto-Estimate Medical Values
+          </button>
+        </section>
+
+        <section class="panels">
+          <article id="section-entry" class="panel-card glass-tile">
+            <div class="panel-header">
+              <h2>Encrypted Intake Form</h2>
+              <p>Capture vitals, encrypt instantly, and deliver secure QR bundles.</p>
+            </div>
+            <form id="encrypt-form" class="grid-form two-column" novalidate>
+            <label>
+              <span>Patient Name</span>
+              <input id="patient_name" type="text" name="patient_name" placeholder="Jane Doe" required />
+            </label>
+            <label>
+              <span>Pregnancies</span>
+              <input id="pregnancies" type="number" name="Pregnancies" min="0" placeholder="2" />
+            </label>
+            <label>
+              <span>Glucose</span>
+              <input id="glucose" type="number" name="Glucose" min="0" placeholder="120" />
+            </label>
+            <label>
+              <span>Blood Pressure</span>
+              <input id="blood_pressure" type="number" name="BloodPressure" min="0" placeholder="80" />
+            </label>
+            <label>
+              <span>Skin Thickness</span>
+              <input id="skin_thickness" type="number" name="SkinThickness" min="0" placeholder="35" />
+            </label>
+            <label>
+              <span>Insulin</span>
+              <input id="insulin" type="number" name="Insulin" min="0" placeholder="130" />
+            </label>
+            <label>
+              <span>Height (cm)</span>
+              <input id="height_cm" type="number" min="0" placeholder="170" />
+            </label>
+            <label>
+              <span>Weight (kg)</span>
+              <input id="weight_kg" type="number" min="0" placeholder="70" />
+            </label>
+            <label>
+              <span>BMI</span>
+              <input id="bmi" type="number" step="0.1" name="BMI" min="0" placeholder="29.4" readonly />
+            </label>
+            <label>
+              <span>Diabetes Pedigree Function</span>
+              <input
+                id="dpf"
+                type="number"
+                step="0.01"
+                name="DiabetesPedigreeFunction"
+                min="0"
+                placeholder="0.54"
+              />
+            </label>
+            <label>
+              <span>Age</span>
+              <input id="age" type="number" name="Age" min="0" placeholder="45" />
+            </label>
+            <button type="submit" class="btn btn-primary full-span" data-loading="Encrypting...">
+              Encrypt &amp; Generate QR
+            </button>
+          </form>
+          <div id="encrypt-result" class="result hidden intake-result-card">
+            <p><strong>File ID:</strong> <span id="result-file-id"></span></p>
+            <p><strong>Encryption Key:</strong> <span id="result-key"></span></p>
+            <p><strong>QR URL:</strong> <span id="result-qr-url"></span></p>
+            <div class="qr-wrapper">
+              <img id="result-qr" alt="QR Code" />
+            </div>
+          </div>
+          <div class="placeholder" id="encrypt-placeholder">
+            <p>Submit vitals to produce encrypted patient bundles.</p>
+          </div>
+        </article>
+
+        <article id="section-decrypt" class="panel-card glass-tile">
+          <div class="panel-header">
+            <h2>Decrypt &amp; Predict</h2>
+            <p>Unlock patient data with secure keys to trigger AI predictions.</p>
+          </div>
+          <form id="decrypt-form" class="grid-form narrow" novalidate>
+            <label>
+              <span>File ID</span>
+              <input type="text" id="decrypt-file-id" name="file_id" placeholder="e.g. 7c3a..." required />
+            </label>
+            <label>
+              <span>Encryption Key</span>
+              <input
+                type="text"
+                id="decrypt-key"
+                name="encryption_key"
+                placeholder="Paste key"
+                required
+              />
+            </label>
+            <button type="submit" class="btn btn-primary full-span" data-loading="Decrypting...">
+              Decrypt &amp; Predict
+            </button>
+          </form>
+          <div class="placeholder" id="result-placeholder">
+            <p>Decrypt a patient record to surface the AI-driven probability.</p>
+          </div>
+        </article>
+      </section>
+
+      <section id="section-result" class="risk-card glass-tile">
+        <div class="panel-header">
+          <h2>Risk Outcome</h2>
+          <p>Encrypted inference summaries stay ready for export.</p>
+        </div>
+        <div id="decrypt-result" class="result hidden">
+          <div class="risk-pill" id="risk-pill">
+            <span>Diabetes Risk</span>
+            <strong id="risk-value">--%</strong>
+          </div>
+          <a id="report-link" class="btn btn-outline disabled" href="#">Download PDF Report</a>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <div class="global-watermark">Software Developed by Sudhanva Patil</div>
+    <script src="/static/script.js" defer></script>
+    <script>
+      document.getElementById('view-reports-hero').addEventListener('click', () => {
+        window.location.href = '/frontend/reports.html';
+      });
+    </script>
+  </body>
+</html>

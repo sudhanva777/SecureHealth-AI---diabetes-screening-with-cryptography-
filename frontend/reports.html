@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecureHealth AI • Reports</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/reports.css" />
+  </head>
+  <body class="reports-body">
+    <header class="nav-glass">
+      <div class="brand-mark">
+        <img src="/logo.jpg" alt="SecureHealth AI" />
+        <div>
+          <p class="eyebrow">SecureHealth AI</p>
+          <strong>Enterprise Diagnostics</strong>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="/frontend/dashboard.html">Dashboard</a>
+        <a href="/frontend/reports.html" aria-current="page">Reports</a>
+        <a href="/frontend/profile.html">Profile</a>
+        <a href="/frontend/login.html" onclick="logout(); return false;">Logout</a>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero hero-compact">
+        <div>
+          <h1>Your Clinical Reports</h1>
+          <p>Download your encrypted AI-generated diagnostic dossiers.</p>
+        </div>
+        <div class="cta-row">
+          <button class="btn btn-primary" id="begin-screening">Begin Screening</button>
+          <button class="btn btn-outline" id="back-dashboard">Back to Dashboard</button>
+        </div>
+      </section>
+
+      <div class="reports-section">
+        <section class="reports-grid">
+        <article class="reports-card glass-tile">
+          <div class="card-header">
+            <div>
+              <h2>Report Archive</h2>
+              <p>All diagnostics exported under your account stay encrypted in motion.</p>
+            </div>
+            <span class="badge" id="report-count">0 Reports</span>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Report ID</th>
+                  <th>Date</th>
+                  <th>Risk %</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="reports-table">
+                <tr>
+                  <td colspan="4">Loading reports...</td>
+                </tr>
+              </tbody>
+            </table>
+            <div id="empty-state" class="empty-state hidden">
+              <div class="empty-icon" aria-hidden="true">📄</div>
+              <h3>No reports generated yet.</h3>
+              <p>Run a screening to produce your first encrypted dossier.</p>
+            </div>
+          </div>
+        </article>
+
+        <div class="info-cards">
+          <article class="info-card glass-tile">
+            <h3>Secure Encryption</h3>
+            <p>AES-encrypted and Argon2-secured medical dossiers.</p>
+          </article>
+          <article class="info-card glass-tile">
+            <h3>AI-Powered Risk Analysis</h3>
+            <p>Logistic regression predictions with clinical accuracy.</p>
+          </article>
+          <article class="info-card glass-tile">
+            <h3>Instant PDF Downloads</h3>
+            <p>One-click access to your diagnostic files.</p>
+          </article>
+        </div>
+      </section>
+      </div>
+    </main>
+
+    <div class="global-watermark">Software Developed by Sudhanva Patil</div>
+    <script src="/static/reports.js" defer></script>
+    <script>
+      document.getElementById('begin-screening').addEventListener('click', () => {
+        window.location.href = '/frontend/index.html';
+      });
+      document.getElementById('back-dashboard').addEventListener('click', () => {
+        window.location.href = '/frontend/dashboard.html';
+      });
+    </script>
+  </body>
+</html>

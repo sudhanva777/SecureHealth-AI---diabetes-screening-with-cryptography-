@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecureHealth AI • Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles_auth.css" />
+  </head>
+  <body class="login-body">
+    <div class="login-container">
+      <div class="left-panel">
+        <div class="left-overlay">
+          <img src="/logo.jpg" alt="SecureHealth logo" class="overlay-logo" />
+          <p class="overlay-subtitle">SecureHealth AI</p>
+          <h1>Advanced AI for Early Diabetes Detection</h1>
+          <p>
+            Clinician-first platform for encrypted screenings, predictive analytics, and enterprise
+            medical reporting.
+          </p>
+        </div>
+      </div>
+      <div class="right-panel">
+        <div class="login-card">
+          <div class="brand-head">
+            <img src="/logo.jpg" alt="SecureHealth logo" />
+            <div>
+              <h2>SecureHealth AI</h2>
+              <p>Log in to your care network</p>
+            </div>
+          </div>
+          <form id="login-form" novalidate>
+            <div class="field">
+              <span class="field-icon">✉</span>
+              <input type="email" id="login-email" name="email" required placeholder=" " />
+              <label for="login-email">Email Address</label>
+            </div>
+            <div class="field">
+              <span class="field-icon">🔒</span>
+              <input type="password" id="login-password" name="password" required placeholder=" " />
+              <label for="login-password">Password</label>
+            </div>
+            <div class="forgot-row">
+              <a href="#" class="link">Forgot password?</a>
+            </div>
+            <div class="form-message" id="login-message"></div>
+            <button type="submit" class="primary-btn" data-loading="Authenticating...">
+              Login
+            </button>
+          </form>
+          <div class="divider"><span>OR</span></div>
+          <div class="social-logins">
+            <button class="social-btn google" data-provider="google">
+              <span class="icon">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" />
+              </span>
+              Continue with Google
+            </button>
+            <button class="social-btn facebook" data-provider="facebook">
+              <span class="icon">
+                <img src="https://www.svgrepo.com/show/475647/facebook-color.svg" alt="Facebook" />
+              </span>
+              Continue with Facebook
+            </button>
+            <button class="social-btn apple" data-provider="apple">
+              <span class="icon"></span>
+              Continue with Apple
+            </button>
+          </div>
+          <p class="form-footer">
+            Don't have an account?
+            <a href="/frontend/register.html" class="link">Register now</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      localStorage.removeItem("token");
+    </script>
+    <div class="global-watermark">Software Developed by Sudhanva Patil</div>
+    <script src="./auth.js" defer></script>
+  </body>
+</html>

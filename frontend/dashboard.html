@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecureHealth AI • Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/dashboard.css" />
+  </head>
+  <body>
+    <header class="nav-glass">
+      <div class="brand">
+        <img src="/logo.jpg" alt="SecureHealth logo" />
+        <div class="brand-copy">
+          <p class="eyebrow">SecureHealth AI</p>
+          <h1>Diagnostics Suite</h1>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="/frontend/dashboard.html" aria-current="page">Dashboard</a>
+        <a href="/frontend/index.html">Screening</a>
+        <a href="/frontend/reports.html">Reports</a>
+        <a href="/frontend/profile.html">Profile</a>
+        <a href="/frontend/login.html">Logout</a>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <section class="dashboard-grid">
+        <!-- Hero / Welcome card -->
+        <article class="hero-card glass-card">
+          <div class="hero-header">
+            <span class="hero-pill">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2c5.5 0 10 4.5 10 10s-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2zm0 2C7.6 4 4 7.6 4 12s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8zm0 2a1 1 0 011 1v4h4a1 1 0 010 2h-5a1 1 0 01-1-1V7a1 1 0 011-1z"
+                />
+              </svg>
+              AI-Augmented Care
+            </span>
+            <h2>Welcome, <span id="user-name">Clinician</span></h2>
+            <p class="hero-subtitle">
+              A unified clinical cockpit for encrypted screenings and AI-driven diabetes diagnostics.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="start-screening" data-action="screening">
+              Start Screening
+            </button>
+            <button class="btn btn-outline" id="view-reports" data-action="reports">
+              View Reports
+            </button>
+            <button class="btn btn-ghost" data-action="profile">
+              View Profile
+            </button>
+          </div>
+          <div class="hero-meta-row">
+            <div class="meta-item">
+              <span class="meta-label">Role</span>
+              <strong id="user-role">CLINICIAN</strong>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Email</span>
+              <strong id="profile-email">—</strong>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Contact</span>
+              <strong id="profile-phone">—</strong>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Country</span>
+              <strong id="profile-nationality">—</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- Primary actions + stats -->
+        <div class="right-column">
+          <article class="primary-actions glass-card">
+            <h3>Clinical Actions</h3>
+            <div class="action-grid">
+              <button class="action-card" data-action="screening">
+                <div class="action-icon">🩺</div>
+                <div class="action-copy">
+                  <span>Start Screening</span>
+                  <p>Launch an encrypted intake and risk assessment in under 60 seconds.</p>
+                </div>
+              </button>
+              <button class="action-card" data-action="reports">
+                <div class="action-icon">📄</div>
+                <div class="action-copy">
+                  <span>View Reports</span>
+                  <p>Open generated PDF dossiers and historical outcomes.</p>
+                </div>
+              </button>
+            </div>
+          </article>
+
+          <section class="stats-panel" id="screening">
+            <article class="stat-card">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M11 2h2v20h-2zM4 11h6v2H4zm10 0h6v2h-6z" />
+                </svg>
+              </div>
+              <div>
+                <p>Total Screenings Done</p>
+                <strong id="total-screenings">1,248</strong>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 2h10v2h5v2H2V4h5zm-3 4h16v14a2 2 0 01-2 2H6a2 2 0 01-2-2zm4 3v2h8V9z" />
+                </svg>
+              </div>
+              <div>
+                <p>Last Screening Date</p>
+                <strong id="last-screening">Nov 12, 2025</strong>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4h9l7 7v9a2 2 0 01-2 2H4V4zm9 1.5V11h5.5zM7 14v2h10v-2z" />
+                </svg>
+              </div>
+              <div>
+                <p>Pending Reports</p>
+                <strong id="pending-reports">6</strong>
+              </div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 16.2l-3.5-3.5 1.4-1.4L9 13.4l7.1-7.1 1.4 1.4zM5 19h14v2H5z" />
+                </svg>
+              </div>
+              <div>
+                <p>Completed Reports</p>
+                <strong id="completed-reports">312</strong>
+              </div>
+            </article>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div class="global-watermark">Software Developed by Sudhanva Patil</div>
+    <script src="/static/dashboard.js" defer></script>
+  </body>
+</html>

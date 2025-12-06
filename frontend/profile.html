@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecureHealth AI • Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/profile.css" />
+  </head>
+  <body class="profile-body">
+    <header class="nav-glass">
+      <div class="brand-mark">
+        <img src="/logo.jpg" alt="SecureHealth AI" />
+        <div>
+          <p class="eyebrow">SecureHealth AI</p>
+          <strong>Enterprise Diagnostics</strong>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="/frontend/dashboard.html">Dashboard</a>
+        <a href="/frontend/reports.html">Reports</a>
+        <a href="/frontend/profile.html" aria-current="page">Profile</a>
+        <a href="/frontend/login.html" onclick="logout(); return false;">Logout</a>
+      </nav>
+    </header>
+
+    <main class="page-shell">
+      <section class="hero">
+        <h1>Your Professional Profile</h1>
+        <p>Review your clinical identity and keep your contact details up to date.</p>
+      </section>
+
+      <div class="profile-section">
+        <section class="profile-layout">
+          <!-- Left: Profile summary card -->
+          <article class="profile-summary glass-tile">
+            <div class="summary-header">
+              <div class="summary-avatar" aria-hidden="true">
+                <span>SP</span>
+              </div>
+              <div class="summary-copy">
+                <h2>Clinician Workspace</h2>
+                <p>SecureHealth AI links your profile to encrypted screenings and reports.</p>
+              </div>
+            </div>
+            <dl class="summary-list">
+              <div class="summary-row">
+                <dt>Role</dt>
+                <dd><span class="summary-pill">Clinical User</span></dd>
+              </div>
+              <div class="summary-row">
+                <dt>Security posture</dt>
+                <dd>Argon2 password hardening with AES-encrypted profile fields.</dd>
+              </div>
+              <div class="summary-row">
+                <dt>Data residency</dt>
+                <dd>Profile metadata stored in `health_records.db` with strict access control.</dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Right: Edit profile form -->
+          <article class="profile-card glass-tile">
+            <form id="profile-form" class="profile-form" novalidate>
+              <div class="form-grid">
+                <label>
+                  <span>Full Name</span>
+                  <input type="text" name="name" placeholder="Dr. Jane Carter" required />
+                </label>
+                <label>
+                  <span>Phone Number</span>
+                  <input type="tel" name="phone" placeholder="+1 555 123 4567" required />
+                </label>
+                <label>
+                  <span>Age</span>
+                  <input type="number" name="age" min="1" max="120" placeholder="40" required />
+                </label>
+                <label>
+                  <span>Nationality</span>
+                  <input type="text" name="nationality" placeholder="Canadian" required />
+                </label>
+                <label class="wide">
+                  <span>Address</span>
+                  <textarea name="address" placeholder="Clinic address" required></textarea>
+                </label>
+                <label>
+                  <span>Role</span>
+                  <input type="text" name="role" disabled />
+                </label>
+                <label>
+                  <span>Avatar (optional)</span>
+                  <input type="file" accept="image/*" />
+                </label>
+              </div>
+              <button type="submit" class="btn btn-primary" data-loading="Saving...">Save Profile</button>
+              <p id="profile-message" class="form-message"></p>
+            </form>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <div class="global-watermark">Software Developed by Sudhanva Patil</div>
+    <script src="/static/profile.js" defer></script>
+  </body>
+</html>

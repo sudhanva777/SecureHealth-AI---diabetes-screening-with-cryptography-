@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecureHealth AI • Logout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/logout.css" />
+  </head>
+  <body>
+    <div class="gradient-shell">
+      <div class="bubble bubble-one"></div>
+      <div class="bubble bubble-two"></div>
+      <div class="bubble bubble-three"></div>
+
+      <main class="logout-card">
+        <div class="icon-wrapper" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <path
+              d="M22 6a4 4 0 00-4 4v6h4v-6h18v28H22v-6h-4v6a4 4 0 004 4h18a4 4 0 004-4V10a4 4 0 00-4-4z"
+            />
+            <path
+              d="M24.4 31.6l2.8 2.8L36 25.6l-8.8-8.8-2.8 2.8 3.6 3.6H8v4h20.8z"
+            />
+          </svg>
+        </div>
+        <h1>You have been logged out</h1>
+        <p>
+          Your SecureHealth AI session has ended safely. You can return to the login screen to start a
+          new secure session.
+        </p>
+        <button id="login-again" type="button">
+          Back to login
+        </button>
+      </main>
+    </div>
+
+    <div class="global-watermark">Software Developed by Sudhanva Patil</div>
+    <script>
+      document.getElementById('login-again').addEventListener('click', function () {
+        window.location.href = 'login.html';
+      });
+    </script>
+  </body>
+</html>
+

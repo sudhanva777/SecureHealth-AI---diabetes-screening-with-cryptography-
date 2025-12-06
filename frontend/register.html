@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SecureHealth AI • Register</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles_auth.css" />
+  </head>
+  <body class="auth-body register-page">
+    <div class="register-wrapper">
+      <div class="register-panels">
+        <!-- LEFT PANEL -->
+        <div class="register-left-panel">
+          <div class="left-panel-content">
+            <div class="illustration-container">
+              <img src="/logo.jpg" alt="SecureHealth AI" class="register-illustration" />
+            </div>
+            <div class="info-cards">
+              <div class="info-card">
+                <div class="info-icon">🔒</div>
+                <div class="info-text">
+                  <h3>Secure & Encrypted</h3>
+                  <p>Your data is protected with AES-256 encryption</p>
+                </div>
+              </div>
+              <div class="info-card">
+                <div class="info-icon">🤖</div>
+                <div class="info-text">
+                  <h3>AI-Powered Diagnostics</h3>
+                  <p>Advanced machine learning for accurate predictions</p>
+                </div>
+              </div>
+              <div class="info-card">
+                <div class="info-icon">📊</div>
+                <div class="info-text">
+                  <h3>Clinical Reports</h3>
+                  <p>Generate professional PDF reports instantly</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="register-right-panel">
+          <div class="right-panel-content">
+            <h1 class="register-title">Register</h1>
+            
+            <form id="register-form" class="register-form" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="reg-name">Full Name</label>
+                  <input type="text" id="reg-name" name="name" required placeholder="Enter your full name" />
+                </div>
+                <div class="field">
+                  <label for="reg-email">Email Address</label>
+                  <input type="email" id="reg-email" name="email" required placeholder="Enter your email" />
+                </div>
+                <div class="field">
+                  <label for="reg-phone">Phone Number</label>
+                  <input type="tel" id="reg-phone" name="phone" required placeholder="Enter your phone" />
+                </div>
+                <div class="field">
+                  <label for="reg-address">Address</label>
+                  <input type="text" id="reg-address" name="address" required placeholder="Enter your address" />
+                </div>
+                <div class="field">
+                  <label for="reg-age">Age</label>
+                  <input type="number" id="reg-age" name="age" min="1" max="120" required placeholder="Enter your age" />
+                </div>
+                <div class="field">
+                  <label for="reg-nationality">Nationality</label>
+                  <input type="text" id="reg-nationality" name="nationality" required placeholder="Enter nationality" />
+                </div>
+                <div class="field">
+                  <label for="reg-role">Select Role</label>
+                  <select id="reg-role" name="role" required>
+                    <option value="" disabled selected>Select an option</option>
+                    <option value="patient">Patient</option>
+                    <option value="doctor">Doctor</option>
+                    <option value="admin">Admin</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="reg-password">Password</label>
+                  <input type="password" id="reg-password" name="password" required placeholder="Create password" />
+                </div>
+                <div class="field">
+                  <label for="reg-confirm">Confirm Password</label>
+                  <input type="password" id="reg-confirm" name="confirm_password" required placeholder="Confirm password" />
+                </div>
+              </div>
+
+              <div class="form-message" id="register-message"></div>
+
+              <div class="register-buttons">
+                <button type="button" class="btn-cancel" onclick="window.location.href='/frontend/login.html'">
+                  Cancel
+                </button>
+                <button type="submit" class="btn-register" data-loading="Creating account...">
+                  Register
+                </button>
+              </div>
+
+              <p class="register-footer">
+                Already have an account? <a href="/frontend/login.html" class="register-link">Login</a>
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="global-watermark">Software Developed by Sudhanva Patil</div>
+    <script src="/static/auth.js" defer></script>
+  </body>
+</html>
